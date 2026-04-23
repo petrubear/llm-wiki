@@ -32,6 +32,15 @@ Antes de ingerir, verifica la extensión del archivo:
   ```
   Esto genera `raw/archivo.md` que usarás para la ingestión.
 
+El script usa la siguiente jerarquía de herramientas:
+
+| Formato | Herramienta preferida | Fallback |
+|---|---|---|
+| `.pdf` | `pdftotext` (sistema) | markitdown |
+| `.docx` / `.pptx` / `.xlsx` | markitdown | — |
+| `.png` / `.jpg` / imágenes | markitdown (visión) | — |
+| Otros | markitdown | — |
+
 Si el script falla por dependencias faltantes, indica al usuario que ejecute:
 ```bash
 pip install -r requirements.txt
